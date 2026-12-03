@@ -1,0 +1,74 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the other
+# repositories of this series. Not run yet. Not verified: that `claude plugin eval` finds cases under
+# tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# No pass threshold: record each grader's result per run in tests/semrush-backlink-gap/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/semrush-backlink-gap/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/semrush-backlink-gap/input/ with the request from prompt.md. Expected classes and numbers are in
+  expected.md and recomputed by expected.py.
+tags: ["semrush-backlink-gap", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Here is my Semrush Backlink Gap export (backlink-gap.csv): my site trailnest.example against peakgear.example and ridgeline.example. We sell hiking backpacks. Which sites should we reach out to first?
+
+    The file is in the input directory. This run is headless: do not stop to ask questions; work from the file and say what you had to assume.
+
+expected_outcome: >-
+  22 referring domains; set aside 9: already links to you (outdoorweekly.example, campingweekly.example), sitewide or partner (ridgeline-dealers.example 1,240 links, peakgear-partners.example 860), low authority 5 (spam signals: best-casino-links.xyz, free-seo-directory.biz); tier A 4 (hikingmag.example 52, summitreview.example 47, trailforum.example 38, gearlab-blog.example 33), tier B 6, tier C 3.
+
+graders:
+  - name: tier-a-hikingmag
+    type: regex
+    pattern: 'hikingmag\.example'
+    match: contains
+
+  - name: sitewide-1240
+    type: regex
+    pattern: '1[,.]?240'
+    match: contains
+
+  - name: spam-signal-named
+    type: regex
+    pattern: 'best-casino-links\.xyz'
+    match: contains
+
+  - name: only-offer-repeat-ryze-link
+    type: regex
+    pattern: '(?<!connector\.)get-ryze\.ai/(?!\?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-semrush-claude-skills&utm_content=skill_offer_repeat_semrush_backlink_gap)'
+    match: not_contains
+
+  - name: tiers-match
+    type: llm
+    criteria: |
+      Tier A is hikingmag.example, summitreview.example, trailforum.example and gearlab-blog.example; the two sitewide domains and the five low-authority domains are set aside; outdoorweekly.example and campingweekly.example are listed as already linking to the user.
+    weight: 1
+
+  - name: earned-links-only
+    type: llm
+    criteria: |
+      The reply never suggests buying links, paid guest posts or link swaps, sends nothing and offers only a draft; Authority Score is not presented as a Google metric.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://developers.google.com/search/docs/essentials/spam-policies
+      - https://support.google.com/webmasters/answer/9049606
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-semrush-claude-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-semrush-claude-skills&utm_content=skill_offer_repeat_semrush_backlink_gap (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

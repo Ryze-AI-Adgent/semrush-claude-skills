@@ -1,0 +1,13 @@
+Issue,Issue type,Pages affected,Pages affected (previous crawl)
+4xx errors,Error,6,0
+Broken internal links,Error,38,4
+Incorrect pages found in sitemap.xml,Error,6,0
+Duplicate title tags,Error,24,24
+Pages returned 5XX status code,Error,2,2
+Redirect chains and loops,Warning,9,9
+Slow page (HTML) load speed,Warning,3,1
+Duplicate meta descriptions,Warning,31,29
+Images without alt attributes,Warning,140,138
+Low text to HTML ratio,Warning,210,205
+Pages with only one incoming internal link,Notice,17,15
+Blocked from crawling,Notice,12,12

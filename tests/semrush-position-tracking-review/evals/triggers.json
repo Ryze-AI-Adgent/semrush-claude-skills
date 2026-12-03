@@ -1,0 +1,53 @@
+{
+  "skill": "semrush-position-tracking-review",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "My Semrush Position Tracking visibility fell from 18% to 14% this month. Here is the rankings export with two dates. What happened?",
+    "Which keywords dropped off page one between 1 and 28 November? Semrush position tracking CSV attached.",
+    "Semrush shows our landing page changed for some keywords in position tracking. Is that why rankings fell? Export attached.",
+    "Compare my tracked keyword rankings week over week from this Semrush export and tell me what to look at first."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which keywords do competitors rank for that we don't? Semrush Keyword Gap export attached.",
+      "similar_because": "Semrush, keywords, rankings",
+      "right_skill": "semrush-keyword-gap"
+    },
+    {
+      "prompt": "My organic traffic in GA4 dropped 30% last week. Why?",
+      "similar_because": "drop, organic",
+      "right_skill": "none (traffic drop from analytics, not tracked rankings)"
+    },
+    {
+      "prompt": "Set up a new Position Tracking project in Semrush for 200 keywords.",
+      "similar_because": "Semrush Position Tracking",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "What do the 38 broken internal links in my Semrush Site Audit mean?",
+      "similar_because": "Semrush, pages",
+      "right_skill": "semrush-site-audit-triage"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "rankings tanked for our guides since early nov, semrush tracking export attached (two dates). same page for all of them?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Five of our tracked keywords left the top 10 in three weeks. Here is the Semrush overview with landing pages; what should we check?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Draft outreach emails to sites that link to our competitors.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

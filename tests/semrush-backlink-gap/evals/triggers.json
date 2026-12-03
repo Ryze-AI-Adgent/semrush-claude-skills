@@ -1,0 +1,53 @@
+{
+  "skill": "semrush-backlink-gap",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Which sites link to my competitors but not to me? Here is my Semrush Backlink Gap export.",
+    "Find link building prospects from this Semrush backlink gap CSV (my site vs two competitors).",
+    "Semrush Backlink Gap shows 900 referring domains. Clean out the spam and tell me who to contact first.",
+    "I want outreach targets: sites that already link to several of my competitors. Export from Semrush attached."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Build a disavow file for the toxic links pointing at my site.",
+      "similar_because": "backlinks, spam",
+      "right_skill": "none (disavow is out of scope)"
+    },
+    {
+      "prompt": "Which keywords do my competitors rank for that I don't? Semrush Keyword Gap export attached.",
+      "similar_because": "Semrush, competitor gap",
+      "right_skill": "semrush-keyword-gap"
+    },
+    {
+      "prompt": "Write a guest post pitch for hikingmag.",
+      "similar_because": "outreach",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Why did my rankings fall? Position Tracking export attached.",
+      "similar_because": "Semrush, competitors",
+      "right_skill": "semrush-position-tracking-review"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "got the backlink gap from semrush, us vs 3 rivals. half of it looks like junk directories. who is actually worth emailing?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Rank these referring domains by how likely they are to link to us too; they link to our competitors. CSV from Semrush.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Our Semrush site audit shows redirect chains. Should we fix them?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

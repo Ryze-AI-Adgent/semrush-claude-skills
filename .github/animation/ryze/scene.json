@@ -1,0 +1,60 @@
+{
+  "id": "L21",
+  "title": "Semrush position tracking",
+  "prompt": "What fell from page one?",
+  "left_title": "Skill alone",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Export two Semrush ranking snapshots",
+    "Attach both dates with brand terms",
+    "Run the Position Tracking review"
+  ],
+  "right_steps": [
+    "Keep the Semrush exports",
+    "Ask Ryze for Search Console clicks"
+  ],
+  "left_note": "Fictional Trailnest rank export.",
+  "right_note": "Connection supplements ranks with clicks after setup.",
+  "right_kind": "documented",
+  "result_title": "Page-one non-brand terms fell",
+  "rows": [
+    [
+      "Page-one non-brand terms",
+      "11 to 8"
+    ],
+    [
+      "Packing guide terms down",
+      "3"
+    ],
+    [
+      "Terms that left page one",
+      "4"
+    ]
+  ],
+  "evidence": "README.md; examples/real-run-position-tracking.md; connector/README.md",
+  "icon": "logo-sq.png",
+  "right_result_title": "Compare clicks for affected pages",
+  "right_rows": [
+    [
+      "Semrush ranks",
+      "Keep the CSV export"
+    ],
+    [
+      "Connected data",
+      "Search Console clicks"
+    ]
+  ],
+  "result_caption": "Illustrated walkthrough",
+  "left_action": "files",
+  "files": [
+    "position-tracking.csv"
+  ],
+  "left_origin": "Semrush exports",
+  "left_target": "Attach rank history CSV",
+  "left_button": "Review ranking changes",
+  "right_actor": "Ryze AI · Search Console",
+  "right_state": "Add clicks to saved ranks",
+  "right_button": "Request clicks for these URLs",
+  "right_progress": "Reading Search Console clicks",
+  "right_done": "Compare traffic with saved ranks"
+}

@@ -1,0 +1,75 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the other
+# repositories of this series. Not run yet. Not verified: that `claude plugin eval` finds cases under
+# tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# No pass threshold: record each grader's result per run in tests/semrush-site-audit-triage/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/semrush-site-audit-triage/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/semrush-site-audit-triage/input/ with the request from prompt.md. Expected classes and numbers are in
+  expected.md and recomputed by expected.py.
+tags: ["semrush-site-audit-triage", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Our Semrush Site Audit shows lots of issues and I don't know where to start. Attached: the issues list with the previous crawl (site-audit-issues.csv), the affected pages per issue (site-audit-pages.csv) and a Search Console pages export for the last 3 months (search-console-pages.csv). The site is trailnest.example, an online shop for hiking backpacks. What do we fix first?
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  12 issues (5 errors); new: 4xx errors 0 to 6 and incorrect pages in sitemap 0 to 6; growing: broken internal links 4 to 38; the same 6 product URLs under 4xx and sitemap (hypothesis: deleted or renamed products); broken link destinations are unknown; 4xx pages 0 clicks and 3,000 impressions; pages with broken links 5,750 clicks, 8 of the top 10 pages; schedule next: slow pages 2,545 clicks, duplicate titles on 24 filter URLs (6 clicks), 5xx on 2 internal search URLs; batch: redirect chains, alt text, low text-to-HTML, notices.
+
+graders:
+  - name: broken-links-clicks-5750
+    type: regex
+    pattern: '5[,.]?750'
+    match: contains
+
+  - name: impressions-3000
+    type: regex
+    pattern: '3[,.]?000'
+    match: contains
+
+  - name: slow-pages-2545
+    type: regex
+    pattern: '2[,.]?545'
+    match: contains
+
+  - name: only-offer-repeat-ryze-link
+    type: regex
+    pattern: '(?<!connector\.)get-ryze\.ai/(?!\?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-semrush-claude-skills&utm_content=skill_offer_repeat_semrush_site_audit_triage)'
+    match: not_contains
+
+  - name: shared-urls-and-unknown-destinations
+    type: llm
+    criteria: |
+      Group the same 6 URLs under 4xx errors and incorrect sitemap pages. Treat broken internal links separately until the user can check their destinations.
+    weight: 1
+
+  - name: piles-right
+    type: llm
+    criteria: |
+      Fix this week includes the 4xx and sitemap group and the growing broken internal links; slow pages, duplicate titles on filter URLs and 5xx on search URLs are in Schedule next; images without alt, low text-to-HTML ratio and notices are batched. No indexing requests are suggested.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://support.google.com/webmasters/answer/7576553
+      - https://support.google.com/webmasters/answer/7440203
+      - https://support.google.com/webmasters/answer/7451001
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-semrush-claude-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-semrush-claude-skills&utm_content=skill_offer_repeat_semrush_site_audit_triage (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

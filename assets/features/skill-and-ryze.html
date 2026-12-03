@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Keyword gap workflow with and without Ryze</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 1280px; height: 640px; overflow: hidden; background: #f5f3ee; color: #242323; font: 20px/1.35 "Segoe UI", sans-serif; }
+    header { padding: 20px 36px 12px; }
+    h1 { margin: 0; font-size: 32px; }
+    header p { margin: 3px 0 0; color: #514d48; font-size: 17px; }
+    main { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 0 36px; }
+    section { min-width: 0; min-height: 470px; background: #fff; padding: 18px 22px; border: 1px solid #dcd7ce; border-radius: 12px; }
+    section + section { background: #fff6f0; border-color: #efcbb9; }
+    h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 25px; }
+    h2 img { height: 22px; }
+    ol { display: grid; gap: 9px; list-style: none; padding: 0; margin: 0; }
+    li { padding: 9px 14px; border-radius: 8px; border: 1px solid #e4dfd6; color: #514d48; background: #faf9f7; }
+    li.active { border-color: #b94a28; background: #fff; color: #242323; }
+    li strong { display: block; font-size: 19px; }
+    li span { display: block; font-size: 17px; }
+    article { margin-top: 15px; border-top: 1px solid #dcd7ce; padding-top: 11px; }
+    article h3 { margin: 0 0 6px; font-size: 19px; }
+    article p { margin: 3px 0; font-size: 17px; }
+    [hidden] { visibility: hidden; display: block; }
+    footer { padding: 11px 36px 0; color: #514d48; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Review a keyword gap in Claude</h1>
+    <p>Two ways to get the data for the same SEO check</p>
+  </header>
+  <main>
+    <section>
+      <h2>The skill alone</h2>
+      <ol>
+        <li data-at="0.5"><strong>Export Keyword Gap</strong><span>Choose your site and competitors in Semrush.</span></li>
+        <li data-at="1.7"><strong>Add ranking pages if available</strong><span>Export Organic Research positions with URLs.</span></li>
+        <li data-at="3.0"><strong>Upload the files to Claude</strong><span>Ask for a keyword gap review.</span></li>
+      </ol>
+      <article data-at="4.3" hidden>
+        <h3>Sample result from the Keyword Gap export</h3>
+        <p><b>3 quick wins</b> including “best hiking backpacks” at position 18.</p>
+        <p><b>9 missing keywords</b> including “ultralight backpack.”</p>
+      </article>
+    </section>
+    <section>
+      <h2>The skill + Ryze AI <img src="anim/logo.png" alt=""></h2>
+      <ol>
+        <li data-at="0.5"><strong>Ask for a keyword gap review</strong><span>Use the Ryze connector with Search Console connected.</span></li>
+        <li data-at="1.7"><strong>Read your search data</strong><span>Claude pulls queries and ranking pages from Search Console.</span></li>
+        <li data-at="3.0"><strong>Approve the DataForSEO requests</strong><span>Claude pulls competitor positions, volume and difficulty.</span></li>
+      </ol>
+      <article data-at="4.3" hidden>
+        <h3>What the connected report shows</h3>
+        <p><b>Pages to improve</b> from Search Console.</p>
+        <p><b>Potential gaps</b> using DataForSEO keyword figures.</p>
+      </article>
+    </section>
+  </main>
+  <footer>DataForSEO and Semrush use different figures.</footer>
+  <script>
+    const time = Number(new URLSearchParams(location.hash.slice(1)).get("t") || 5);
+    for (const item of document.querySelectorAll("[data-at]")) {
+      const shown = time >= Number(item.dataset.at);
+      if (item.tagName === "LI") item.classList.toggle("active", shown);
+      else item.hidden = !shown;
+    }
+  </script>
+</body>
+</html>

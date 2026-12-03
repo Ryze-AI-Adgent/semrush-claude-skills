@@ -1,0 +1,28 @@
+{
+  "name": "semrush-skills",
+  "displayName": "Semrush Claude Skills by Ryze AI",
+  "version": "1.1.0",
+  "description": "Claude skills for Semrush exports. Review keyword gaps, ranking changes, site audit issues and backlink prospects. Connect Ryze AI for Search Console and DataForSEO data.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-semrush-claude-skills&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-semrush-claude-skills&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-semrush-claude-skills",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "semrush",
+    "semrush-claude-skill",
+    "semrush-mcp",
+    "keyword-gap",
+    "position-tracking",
+    "site-audit",
+    "backlink-gap",
+    "seo",
+    "claude-skills",
+    "claude-code",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

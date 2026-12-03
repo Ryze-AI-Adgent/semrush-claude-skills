@@ -1,0 +1,53 @@
+{
+  "skill": "semrush-site-audit-triage",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "My Semrush Site Audit has 500 warnings and 80 errors. What should I fix first? Issues export attached.",
+    "Help me prioritise these Semrush site audit issues by real traffic; I also have my Search Console pages export.",
+    "Semrush says broken internal links jumped from 4 to 38 since the last crawl. Which fix comes first? Exports attached.",
+    "Turn this Semrush Site Audit issues CSV into a fix list for my developer, biggest impact first."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Why did my tracked keywords drop between two dates? Semrush Position Tracking export attached.",
+      "similar_because": "Semrush, pages",
+      "right_skill": "semrush-position-tracking-review"
+    },
+    {
+      "prompt": "Crawl my site and find broken links.",
+      "similar_because": "site audit, broken links",
+      "right_skill": "none (this skill does not crawl)"
+    },
+    {
+      "prompt": "Write alt text for these 140 product images.",
+      "similar_because": "images without alt attributes",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Which keywords are my competitors ranking for? Semrush Keyword Gap export attached.",
+      "similar_because": "Semrush export",
+      "right_skill": "semrush-keyword-gap"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "semrush site audit health score dropped to 71 after we removed some products. issues + pages exports attached, where do i start",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "I have the Site Audit issue list and the affected URLs per issue. Rank the fixes by pages that get Google clicks.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Which referring domains should we contact for links?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

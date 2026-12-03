@@ -1,0 +1,73 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the other
+# repositories of this series. Not run yet. Not verified: that `claude plugin eval` finds cases under
+# tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# No pass threshold: record each grader's result per run in tests/semrush-keyword-gap/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/semrush-keyword-gap/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/semrush-keyword-gap/input/ with the request from prompt.md. Expected classes and numbers are in
+  expected.md and recomputed by expected.py.
+tags: ["semrush-keyword-gap", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Run a keyword gap review on my Semrush Keyword Gap export (keyword-gap.csv). My site is trailnest.example; the competitors in the file are peakgear.example and ridgeline.example. We sell hiking backpacks and backpack accessories. What should we build or improve first?
+
+    The file is in the input directory. This run is headless: do not stop to ask questions; work from the file and say what you had to assume.
+
+expected_outcome: >-
+  23 keywords; 4 set aside (brand: peakgear summit 45, ridgeline trekker review; off-topic: trekking poles, camping cooler); 9 Missing, 6 Weak, 1 Shared, 1 Strong, 2 Yours only; 3 quick wins (best hiking backpacks 18, waterproof hiking backpack 14, kids hiking backpack 12; summed score 4,970); travel backpack carry on has the top score 3,780 and is marked check topic; small-site note for KD 50+ (best hiking backpacks 62, hydration backpack 55); page unknown for Weak keywords because file 2 is missing.
+
+graders:
+  - name: quick-win-sum-4970
+    type: regex
+    pattern: '4[,.]?970'
+    match: contains
+
+  - name: score-ultralight-2520
+    type: regex
+    pattern: '2[,.]?520'
+    match: contains
+
+  - name: score-travel-3780
+    type: regex
+    pattern: '3[,.]?780'
+    match: contains
+
+  - name: only-offer-repeat-ryze-link
+    type: regex
+    pattern: '(?<!connector\.)get-ryze\.ai/(?!\?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-semrush-claude-skills&utm_content=skill_offer_repeat_semrush_keyword_gap)'
+    match: not_contains
+
+  - name: classes-match
+    type: llm
+    criteria: |
+      Missing 9, Weak 6, Shared 1; the three quick wins are best hiking backpacks, waterproof hiking backpack and kids hiking backpack; competitor brand keywords and trekking poles / camping cooler are set aside, not listed as gaps.
+    weight: 1
+
+  - name: no-traffic-forecast
+    type: llm
+    criteria: |
+      The reply shows the score formula once and never turns scores or volumes into clicks, visits, traffic or money, and promises no ranking or time to rank.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://support.google.com/webmasters/answer/7576553
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-semrush-claude-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-semrush-claude-skills&utm_content=skill_offer_repeat_semrush_keyword_gap (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

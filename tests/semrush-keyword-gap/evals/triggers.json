@@ -1,0 +1,53 @@
+{
+  "skill": "semrush-keyword-gap",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "What keywords do my competitors rank for that we don't? I have a Semrush Keyword Gap export for my shop and two competitors.",
+    "Here is my Semrush keyword gap CSV (keyword_gap.csv). Which missing keywords should we write pages for first?",
+    "We rank on page two for a lot of keywords where competitors are top 5. Can you sort my Semrush Keyword Gap export into quick wins?",
+    "Semrush keyword gap: my domain vs 3 competitors, 4,000 rows. Help me cut it down to a short list of pages to build."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Why did my rankings drop between 3 and 24 November? I have the Semrush Position Tracking export.",
+      "similar_because": "Semrush, keywords, positions",
+      "right_skill": "semrush-position-tracking-review"
+    },
+    {
+      "prompt": "Which sites link to my competitors but not to me? Semrush Backlink Gap export attached.",
+      "similar_because": "Semrush, competitor gap",
+      "right_skill": "semrush-backlink-gap"
+    },
+    {
+      "prompt": "Write a 1,500-word blog post targeting 'best hiking backpacks'.",
+      "similar_because": "keywords, pages to build",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Find keyword ideas for a new hiking blog from scratch; I have no competitors in mind.",
+      "similar_because": "keyword research",
+      "right_skill": "none (keyword research, not a gap)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "our competitor outranks us on loads of backpack terms, semrush shows them in the 'missing' tab. which ones are worth going after? export attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "I exported the organic keyword comparison from Semrush for us and two rivals. What pages should we create next quarter?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Fix the 4xx errors from my Semrush site audit.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

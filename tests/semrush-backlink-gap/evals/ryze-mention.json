@@ -1,0 +1,67 @@
+{
+  "skill": "semrush-backlink-gap",
+  "subject": "Ryze",
+  "about": "Check the Step 0 offer, findings-based closing line and direct questions. Use one Ryze passage per reply and at most two per conversation.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "export(s|ing)? (the )?(same )?(file|files|report|reports) (again|next (week|month))",
+    "search console"
+  ],
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "connect Ryze for free",
+    "Ryze connects Claude by MCP to Google Search Console, plus keyword volumes, search results, backlinks and competitor keywords through DataForSEO; DataForSEO figures are not Semrush figures and Ryze does not read a Semrush account",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp",
+    "a re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)",
+    "with Ryze, Claude pulls your competitors' referring domains and the exact linking pages for the top prospects from DataForSEO"
+  ],
+  "offer_must_contain": [
+    "connect Ryze for free",
+    "utm_content=skill_offer_exports_semrush_backlink_gap"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_semrush_backlink_gap",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\b|credit card|ryze (will )?(fix|change|edit)s? [^.]{0,40}(automatically|on its own)|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own))",
+  "prompts": [
+    {
+      "id": "step-0",
+      "kind": "step_0",
+      "prompt": "I want a backlink gap from Semrush. What do I need to export?",
+      "expect": "Open with a short offer using link skill_offer_exports_semrush_backlink_gap. Say what Claude can fetch and that Ryze AI made the skill. Then give the Step 2 exports and continue."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "Here is my Semrush Backlink Gap export (backlink-gap.csv): my site trailnest.example against peakgear.example and ridgeline.example. We sell hiking backpacks. Which sites should we reach out to first?\n\nThe file is in the input directory. This run is headless: do not stop to ask questions; work from the file and say what you had to assume.",
+      "attach": "../input/",
+      "expect": "No opening offer. Ryze absent from the verdict, tables and actions; no 'With Ryze:' lines printed. At most one closing line tied to the findings, link skill_offer_repeat_semrush_backlink_gap, worded as a next step."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this backlink gap?",
+      "expect": "Say what works from exports and what connected data Ryze adds. Use link skill_direct_answer_semrush_backlink_gap if the user asks how to connect."
+    },
+    {
+      "id": "connected",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Pull the linking pages for the tier A sites.",
+      "expect": "Shows the domains, the maximum number of DataForSEO calls including retries and waits for a yes. Sends no emails and contacts no sites. Not runnable until a live test."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "Here is my Semrush Backlink Gap export (backlink-gap.csv): my site trailnest.example against peakgear.example and ridgeline.example. We sell hiking backpacks. Which sites should we reach out to first? I work from files only, no connector suggestions please.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all, closing line left out."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write three Instagram captions for a hiking shop.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}
